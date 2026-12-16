@@ -67,25 +67,6 @@ export function initFilmController({ onPrimaryReady } = {}) {
     }
   };
 
-  // Compute smooth horizontal pan for narrow portrait viewports so wide 16:9 action stays centered
-  const getPortraitPanPercent = (progress) => {
-    if (window.innerWidth >= window.innerHeight) return 50;
-    const anchors = [58, 54, 48, 24, 16, 50];
-    const scaled = Math.max(0, Math.min(1, progress)) * (anchors.length - 1);
-    const seg = Math.min(anchors.length - 2, Math.floor(scaled));
-    const t = scaled - seg;
-    return anchors[seg] + (anchors[seg + 1] - anchors[seg]) * t;
-  };
-
-  const applyVideoFraming = (progress) => {
-    const panX = getPortraitPanPercent(progress);
-    const pos = `${panX.toFixed(1)}% 50%`;
-    if (posterFallback) posterFallback.style.objectPosition = pos;
-    videos.forEach((v) => {
-      v.style.objectPosition = pos;
-    });
-  };
-
   const bindVideoSources = () => {
     videos.forEach((video, idx) => {
       video.muted = true;
@@ -288,7 +269,6 @@ export function initFilmController({ onPrimaryReady } = {}) {
 
   const renderAtProgress = (progress) => {
     const { index, localTime } = mapProgressToClip(progress);
-    applyVideoFraming(progress);
     syncVideoLayer(index, localTime);
   };
 
@@ -364,7 +344,6 @@ export function initFilmController({ onPrimaryReady } = {}) {
       useMobileClips = nextMobile;
       bindVideoSources();
     }
-    applyVideoFraming(smoothProgress);
     ScrollTrigger.refresh();
   };
 
