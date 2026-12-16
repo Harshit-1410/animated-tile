@@ -4,6 +4,7 @@ import { initFilmController } from './js/filmController.js';
 import { initDialogs } from './js/enquiryDialog.js';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

@@ -9,7 +9,7 @@ const SEEK_THRESHOLD = 0.014;
 /**
  * Controls the pinned 5-clip scroll-scrubbed architectural film.
  * Uses all-intra HTML5 <video> elements with smooth GSAP ticker interpolation,
- * anti-black-flash standby layering, and synchronized editorial chapters.
+ * mobile touch decode unlock, portrait-aware focal framing, and anti-black-flash layering.
  */
 export function initFilmController({ onPrimaryReady } = {}) {
   const section = document.getElementById('film');
@@ -28,9 +28,8 @@ export function initFilmController({ onPrimaryReady } = {}) {
   }
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const useMobileClips =
-    window.matchMedia('(max-width: 767px)').matches ||
-    Boolean(navigator.connection?.saveData);
+  const mobileMedia = window.matchMedia('(max-width: 767px)');
+  let useMobileClips = mobileMedia.matches || Boolean(navigator.connection?.saveData);
 
   const durations = new Array(CLIP_COUNT).fill(DEFAULT_DURATION);
   const failed = new Array(CLIP_COUNT).fill(false);
@@ -60,22 +59,54 @@ export function initFilmController({ onPrimaryReady } = {}) {
 
   // Sequentially upgrade preload priority so all 5 clips become scrub-ready without contention
   const upgradePreload = (index) => {
-    if (index >= CLIP_COUNT) return;
+    if (index < 0 || index >= CLIP_COUNT) return;
     const v = videos[index];
     if (v.preload !== 'auto') {
       v.preload = 'auto';
-      v.load();
+      if (v.readyState < 2) v.load();
     }
   };
 
-  videos.forEach((video, idx) => {
-    video.src = getClipUrl(idx);
+  // Compute smooth horizontal pan for narrow portrait viewports so wide 16:9 action stays centered
+  const getPortraitPanPercent = (progress) => {
+    if (window.innerWidth >= window.innerHeight) return 50;
+    const anchors = [58, 54, 48, 24, 16, 50];
+    const scaled = Math.max(0, Math.min(1, progress)) * (anchors.length - 1);
+    const seg = Math.min(anchors.length - 2, Math.floor(scaled));
+    const t = scaled - seg;
+    return anchors[seg] + (anchors[seg + 1] - anchors[seg]) * t;
+  };
 
+  const applyVideoFraming = (progress) => {
+    const panX = getPortraitPanPercent(progress);
+    const pos = `${panX.toFixed(1)}% 50%`;
+    if (posterFallback) posterFallback.style.objectPosition = pos;
+    videos.forEach((v) => {
+      v.style.objectPosition = pos;
+    });
+  };
+
+  const bindVideoSources = () => {
+    videos.forEach((video, idx) => {
+      video.muted = true;
+      video.playsInline = true;
+      video.setAttribute('playsinline', '');
+      video.setAttribute('webkit-playsinline', '');
+      const desiredSrc = getClipUrl(idx);
+      if (video.getAttribute('src') !== desiredSrc) {
+        ready[idx] = false;
+        failed[idx] = false;
+        video.src = desiredSrc;
+        video.load();
+      }
+    });
+  };
+
+  videos.forEach((video, idx) => {
     video.addEventListener('loadedmetadata', () => {
       if (Number.isFinite(video.duration) && video.duration > 0.5) {
         durations[idx] = video.duration;
       }
-      // Prime first frame in GPU texture cache without playing
       try {
         video.currentTime = 0.001;
       } catch {
@@ -93,6 +124,12 @@ export function initFilmController({ onPrimaryReady } = {}) {
         }
         pendingSeek[idx] = null;
       }
+      if (idx === activeIndex) {
+        videos.forEach((v, i) => {
+          v.classList.toggle('is-active', i === activeIndex);
+          v.classList.remove('is-standby');
+        });
+      }
       if (idx === 0) {
         signalPrimaryReady();
         upgradePreload(1);
@@ -103,8 +140,8 @@ export function initFilmController({ onPrimaryReady } = {}) {
       }
     };
 
-    video.addEventListener('loadeddata', markReady, { once: true });
-    video.addEventListener('canplay', markReady, { once: true });
+    video.addEventListener('loadeddata', markReady);
+    video.addEventListener('canplay', markReady);
 
     video.addEventListener('seeked', () => {
       const queued = pendingSeek[idx];
@@ -130,6 +167,38 @@ export function initFilmController({ onPrimaryReady } = {}) {
       }
     });
   });
+
+  bindVideoSources();
+
+  // iOS Safari & mobile Chrome require a user-gesture play/pause unlock before programmatic seeking renders frames
+  const unlockMobileVideos = () => {
+    videos.forEach((video, idx) => {
+      if (video.dataset.unlocked === '1') return;
+      video.dataset.unlocked = '1';
+      upgradePreload(idx);
+      const saved = video.currentTime || 0.001;
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            video.pause();
+            try {
+              video.currentTime = saved;
+            } catch {
+              // Ignore transient seek
+            }
+          })
+          .catch(() => {
+            video.dataset.unlocked = '0';
+          });
+      } else {
+        video.pause();
+      }
+    });
+  };
+
+  window.addEventListener('touchstart', unlockMobileVideos, { once: true, passive: true });
+  window.addEventListener('pointerdown', unlockMobileVideos, { once: true, passive: true });
 
   // Safety timeout so preloader never stalls if a network edge is slow
   window.setTimeout(signalPrimaryReady, 2200);
@@ -168,7 +237,6 @@ export function initFilmController({ onPrimaryReady } = {}) {
 
     if (index !== activeIndex) {
       const prevVideo = videos[activeIndex];
-      // Keep poster matching target frame underneath in case decode takes 1 frame
       if (posterFallback && posterFallback.getAttribute('src') !== getPosterUrl(index)) {
         posterFallback.src = getPosterUrl(index);
       }
@@ -184,7 +252,7 @@ export function initFilmController({ onPrimaryReady } = {}) {
       }
     }
 
-    // Also keep adjacent clips primed at their matching cut edges (forward and reverse)
+    // Keep adjacent clips primed at their matching cut edges (forward and reverse)
     if (index + 1 < CLIP_COUNT && videos[index + 1].readyState >= 1 && !videos[index + 1].seeking) {
       if (videos[index + 1].currentTime > 0.1) {
         videos[index + 1].currentTime = 0.001;
@@ -197,7 +265,6 @@ export function initFilmController({ onPrimaryReady } = {}) {
       }
     }
 
-    // Ensure target and neighbor clips are upgraded to preload="auto"
     upgradePreload(index);
     if (index + 1 < CLIP_COUNT) upgradePreload(index + 1);
     if (index - 1 >= 0) upgradePreload(index - 1);
@@ -221,10 +288,11 @@ export function initFilmController({ onPrimaryReady } = {}) {
 
   const renderAtProgress = (progress) => {
     const { index, localTime } = mapProgressToClip(progress);
+    applyVideoFraming(progress);
     syncVideoLayer(index, localTime);
   };
 
-  // Ticker interpolation for buttery forward & reverse scrubbing
+  // Ticker interpolation for responsive desktop & mobile scrubbing
   let lastRenderedProgress = -1;
   const tick = (_time, deltaTime) => {
     if (prefersReducedMotion.matches) return;
@@ -233,7 +301,8 @@ export function initFilmController({ onPrimaryReady } = {}) {
     const diff = targetProgress - smoothProgress;
 
     if (Math.abs(diff) > 0.00018) {
-      const factor = 1 - Math.exp(-12 * dt);
+      const damping = mobileMedia.matches ? 18 : 12;
+      const factor = 1 - Math.exp(-damping * dt);
       smoothProgress += diff * factor;
     } else {
       smoothProgress = targetProgress;
@@ -266,12 +335,10 @@ export function initFilmController({ onPrimaryReady } = {}) {
     });
   };
 
-  // Pin the cinematic video stage with ScrollTrigger
   const setupScrollTrigger = () => {
     trigger?.kill();
 
     if (prefersReducedMotion.matches) {
-      // Static accessible storyboard mode under reduced-motion preference
       renderAtProgress(0);
       return;
     }
@@ -279,7 +346,7 @@ export function initFilmController({ onPrimaryReady } = {}) {
     trigger = ScrollTrigger.create({
       trigger: section,
       start: 'top top',
-      end: '+=520%',
+      end: () => (mobileMedia.matches ? '+=280%' : '+=520%'),
       pin: true,
       scrub: true,
       anticipatePin: 1,
@@ -291,8 +358,19 @@ export function initFilmController({ onPrimaryReady } = {}) {
     });
   };
 
+  const handleViewportChange = () => {
+    const nextMobile = mobileMedia.matches || Boolean(navigator.connection?.saveData);
+    if (nextMobile !== useMobileClips) {
+      useMobileClips = nextMobile;
+      bindVideoSources();
+    }
+    applyVideoFraming(smoothProgress);
+    ScrollTrigger.refresh();
+  };
+
   setupScrollTrigger();
   prefersReducedMotion.addEventListener('change', setupScrollTrigger);
+  mobileMedia.addEventListener('change', handleViewportChange);
 
   // Initial state
   renderAtProgress(0);
@@ -301,7 +379,10 @@ export function initFilmController({ onPrimaryReady } = {}) {
     destroy() {
       gsap.ticker.remove(tick);
       trigger?.kill();
+      window.removeEventListener('touchstart', unlockMobileVideos);
+      window.removeEventListener('pointerdown', unlockMobileVideos);
       prefersReducedMotion.removeEventListener('change', setupScrollTrigger);
+      mobileMedia.removeEventListener('change', handleViewportChange);
     },
   };
 }
