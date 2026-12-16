@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sona Tiles — Natural Stone Atelier</title>
+  <meta name="description"
+    content="Sona Tiles Natural Stone Atelier. Premium Italian travertine, architectural stone surfaces, and quiet luxury interiors.">
+  <meta name="theme-color" content="#F4EFE6">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet">
+
+  <!-- Preload LCP hero architectural still -->
+  <link rel="preload" as="image" href="/media/poster-1.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <!-- Top architectural reading progress indicator -->
+  <div id="page-progress" class="page-progress" aria-hidden="true"></div>
+
+  <!-- Quiet Loading Curtain -->
+  <div id="preloader" class="preloader" aria-live="polite">
+    <div class="preloader-inner">
+      <p class="preloader-brand">Sona Tiles</p>
+      <p class="preloader-sub">Natural Stone Atelier</p>
+      <div class="preloader-track" aria-hidden="true">
+        <div id="preloader-fill" class="preloader-fill"></div>
+      </div>
+      <p id="preloader-status" class="preloader-status">Preparing architectural film</p>
+    </div>
+  </div>
+
+  <!-- Fixed Architectural Header (hidden during film, slides in from top afterwards) -->
+  <header id="site-header" class="site-header is-light-surface is-hidden">
+    <a href="#main-content" class="brand-lockup" aria-label="Sona Tiles">
+      <span class="brand-name">Sona Tiles</span>
+      <span class="brand-sub">Natural Stone Atelier</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#film">The Film</a></li>
+        <li><a href="#collection">Collection</a></li>
+        <li><a href="#philosophy">Philosophy</a></li>
+        <li><a href="#enquiry">Enquiry</a></li>
+      </ul>
+    </nav>
+
+    <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false"
+      aria-controls="mobile-nav-dialog">
+      Menu
+    </button>
+  </header>
+
+  <!-- Mobile Navigation Drawer Dialog -->
+  <dialog id="mobile-nav-dialog" class="mobile-nav-dialog" closedby="any" aria-labelledby="mobile-nav-title">
+    <div class="mobile-nav-inner">
+      <div class="mobile-nav-top">
+        <span id="mobile-nav-title" class="brand-name">Sona Tiles</span>
+        <form method="dialog">
+          <button type="submit" class="icon-close-btn" aria-label="Close navigation menu">Close</button>
+        </form>
+      </div>
+      <nav aria-label="Mobile">
+        <ul class="mobile-nav-list">
+          <li><a href="#film" data-nav-link>01–05 · Architectural Film</a></li>
+          <li><a href="#collection" data-nav-link>Material Collection</a></li>
+          <li><a href="#philosophy" data-nav-link>Atelier Philosophy</a></li>
+          <li><a href="#enquiry" data-nav-link>Private Enquiry</a></li>
+        </ul>
+      </nav>
+      <p class="mobile-nav-foot">Tivoli Quarry · Milan Showroom</p>
+    </div>
+  </dialog>
+
+  <main id="main-content" tabindex="-1">
+    <h1 class="visually-hidden">Sona Tiles — Natural Stone Atelier</h1>
+
+    <!-- 01. MAIN EXPERIENCE — SCROLL-CONTROLLED CINEMATIC FILM -->
+    <section id="film" class="film-section" aria-label="Interactive Scroll-Controlled Architectural Film">
+      <div id="film-stage" class="film-stage">
+        <!-- 5 HTML5 Video Layers for Seamless Matching Cuts (No Black Flashes) -->
+        <div class="film-videos" aria-hidden="true">
+          <img id="film-poster-fallback" class="film-poster-fallback" src="/media/poster-1.jpg" alt="" width="1920"
+            height="1080">
+          <video id="film-v1" class="film-video is-active" muted playsinline preload="auto" disablePictureInPicture
+            poster="/media/poster-1.jpg"></video>
+          <video id="film-v2" class="film-video" muted playsinline preload="auto" disablePictureInPicture
+            poster="/media/poster-2.jpg"></video>
+          <video id="film-v3" class="film-video" muted playsinline preload="metadata" disablePictureInPicture
+            poster="/media/poster-3.jpg"></video>
+          <video id="film-v4" class="film-video" muted playsinline preload="metadata" disablePictureInPicture
+            poster="/media/poster-4.jpg"></video>
+          <video id="film-v5" class="film-video" muted playsinline preload="metadata" disablePictureInPicture
+            poster="/media/poster-5.jpg"></video>
+        </div>
+
+        <!-- Centered Opening Greeting (disappears as soon as scroll animation starts) -->
+        <div id="film-greeting" class="film-greeting">
+          <p class="film-greeting-title serif">Welcome to <em>Sona Tiles</em></p>
+        </div>
+
+        <!-- Subtle non-blocking video fallback banner if media fails -->
+        <p id="film-error-note" class="film-error-note" hidden>
+          Displaying architectural storyboard plates — interactive video stream unavailable.
+        </p>
+      </div>
+    </section>
+
+    <!-- 03. MATERIAL COLLECTION -->
+    <section id="collection" class="collection section-pad" aria-labelledby="collection-heading">
+      <div class="container">
+        <header class="section-head reveal-group">
+          <div class="section-head-left">
+            <p class="eyebrow">01 · Material Collection</p>
+            <h2 id="collection-heading" class="section-title serif">
+              Nature, <em>refined.</em>
+            </h2>
+          </div>
+          <p class="section-intro">
+            Quarried from ancient calcareous deposits in central Italy and finished by hand in our Milan atelier. Each
+            block is selected for its mineral quietness, structural density, and capacity to hold natural daylight.
+          </p>
+        </header>
+
+        <div class="collection-grid">
+          <article class="stone-study reveal-card" data-parallax="0.06">
+            <figure class="stone-frame">
+              <img src="/images/stone-vein-cut.jpg"
+                alt="Close-up architectural photograph of vein-cut Roman Ivory Travertine slabs with delicate horizontal mineral strata in warm morning sunlight"
+                width="1200" height="1500" loading="lazy">
+            </figure>
+            <div class="stone-meta">
+              <div class="stone-header">
+                <span class="stone-index">I.</span>
+                <h3 class="serif">Travertino Romano <em>Vena</em></h3>
+              </div>
+              <p class="stone-desc">
+                Cut parallel to the sedimentary bedding plane to reveal uninterrupted linear horizons. Left unfilled and
+                honed to a tactile matte surface that softens reflection across expansive villa floors.
+              </p>
+              <dl class="stone-specs">
+                <div>
+                  <dt>Origin</dt>
+                  <dd>Tivoli, Lazio</dd>
+                </div>
+                <div>
+                  <dt>Finish</dt>
+                  <dd>Honed Unfilled</dd>
+                </div>
+                <div>
+                  <dt>Format</dt>
+                  <dd>1200 × 600 × 20 mm</dd>
+                </div>
+                <div>
+                  <dt>Application</dt>
+                  <dd>Monolithic Floors &amp; Wall Cladding</dd>
+                </div>
+              </dl>
+              <button type="button" class="text-action-btn" data-enquire-stone="Travertino Romano Vena">
+                Request dossier &amp; sample <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="stone-study stone-study-offset reveal-card" data-parallax="-0.04">
+            <figure class="stone-frame">
+              <img src="/images/stone-monolith.jpg"
+                alt="Minimalist architectural interior showing a sculpted travertine stone monolith beside fluted walnut panelling and olive trees outside steel glazing"
+                width="1200" height="1500" loading="lazy">
+            </figure>
+            <div class="stone-meta">
+              <div class="stone-header">
+                <span class="stone-index">II.</span>
+                <h3 class="serif">Monolith &amp; <em>Plinth</em></h3>
+              </div>
+              <p class="stone-desc">
+                Solid carved blocks engineered for architectural permanence—hearths, sculptural basins, stair treads,
+                and threshold steps conceived in dialogue with smoked walnut and blackened bronze.
+              </p>
+              <dl class="stone-specs">
+                <div>
+                  <dt>Density</dt>
+                  <dd>2,510 kg/m³</dd>
+                </div>
+                <div>
+                  <dt>Finish</dt>
+                  <dd>Raw Brushed</dd>
+                </div>
+                <div>
+                  <dt>Joinery</dt>
+                  <dd>3 mm Shadow Gap</dd>
+                </div>
+                <div>
+                  <dt>Application</dt>
+                  <dd>Bespoke Architectural Volumes</dd>
+                </div>
+              </dl>
+              <button type="button" class="text-action-btn" data-enquire-stone="Monolith &amp; Plinth">
+                Request dossier &amp; sample <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="stone-study reveal-card" data-parallax="0.05">
+            <figure class="stone-frame">
+              <img src="/images/stone-tactile.jpg"
+                alt="Tactile detail of cross-cut warm beige travertine and chiseled limestone blocks meeting a fine brushed bronze architectural inlay"
+                width="1200" height="1500" loading="lazy">
+            </figure>
+            <div class="stone-meta">
+              <div class="stone-header">
+                <span class="stone-index">III.</span>
+                <h3 class="serif">Pietra <em>Sabbia</em> Cross-Cut</h3>
+              </div>
+              <p class="stone-desc">
+                Sawn perpendicular to the bed to expose cloud-like mineral formations, subtle taupe transitions, and
+                natural cavities filled with mineral cement for wet rooms and shaded terraces.
+              </p>
+              <dl class="stone-specs">
+                <div>
+                  <dt>Origin</dt>
+                  <dd>Central Apennines</dd>
+                </div>
+                <div>
+                  <dt>Finish</dt>
+                  <dd>Sandblasted &amp; Honed</dd>
+                </div>
+                <div>
+                  <dt>Slip Rating</dt>
+                  <dd>R11 Architectural</dd>
+                </div>
+                <div>
+                  <dt>Application</dt>
+                  <dd>Courtyards, Spa &amp; Facades</dd>
+                </div>
+              </dl>
+              <button type="button" class="text-action-btn" data-enquire-stone="Pietra Sabbia Cross-Cut">
+                Request dossier &amp; sample <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. BRAND PHILOSOPHY -->
+    <section id="philosophy" class="philosophy section-pad" aria-labelledby="philosophy-heading">
+      <div class="container philosophy-inner">
+        <p class="eyebrow reveal-line">02 · Atelier Philosophy</p>
+        <h2 id="philosophy-heading" class="philosophy-title serif reveal-line">
+          Less, but <em>meaningful.</em>
+        </h2>
+        <blockquote class="philosophy-quote serif reveal-line">
+          “We believe the most beautiful spaces do not need to announce themselves. They reveal their character through
+          material, proportion, light and the passage of time.”
+        </blockquote>
+
+        <div class="philosophy-pillars">
+          <div class="pillar reveal-line">
+            <span class="pillar-num">01</span>
+            <h3>Geological Patience</h3>
+            <p>Formed over millennia in mineral springs, each slab carries an unrepeatable fossil record that no
+              synthetic surface can imitate.</p>
+          </div>
+          <div class="pillar reveal-line">
+            <span class="pillar-num">02</span>
+            <h3>Architectural Restraint</h3>
+            <p>We strip away ornament so shadow lines, calibrated joints, and stone grain become the primary
+              architecture of the room.</p>
+          </div>
+          <div class="pillar reveal-line">
+            <span class="pillar-num">03</span>
+            <h3>Living Patina</h3>
+            <p>True stone deepens with use—absorbing morning light, bare footsteps, and decades of quiet domestic life.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. FINAL ENQUIRY & ATELIER FOOTER -->
+    <section id="enquiry" class="enquiry" aria-labelledby="enquiry-heading">
+      <div class="container enquiry-inner">
+        <div class="enquiry-hero">
+          <p class="eyebrow eyebrow-sand reveal-line">03 · Private Commissions</p>
+          <h2 id="enquiry-heading" class="enquiry-title serif reveal-line">
+            Made to <em>belong.</em>
+          </h2>
+          <p class="enquiry-copy reveal-line">
+            Discover natural stone for your next architectural or interior project. Let’s create something enduring.
+          </p>
+
+          <div class="enquiry-actions reveal-line">
+            <button type="button" id="open-enquiry-btn" class="cta-btn">
+              <span>Begin a Private Enquiry</span>
+              <span class="cta-arrow" aria-hidden="true">→</span>
+            </button>
+            <a href="mailto:atelier@sonatiles.com" class="secondary-link">atelier@sonatiles.com</a>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <div class="footer-grid">
+            <div class="footer-col">
+              <p class="eyebrow eyebrow-taupe">Milan Atelier</p>
+              <p>Via Solferino 18<br>20121 Milano, Italy</p>
+              <p><a href="tel:+390289451120">+39 02 8945 1120</a></p>
+            </div>
+            <div class="footer-col">
+              <p class="eyebrow eyebrow-taupe">Tivoli Quarry &amp; Archive</p>
+              <p>Strada Tiburtina Km 22<br>00019 Tivoli (RM), Italy</p>
+              <p>By architectural appointment</p>
+            </div>
+            <div class="footer-col">
+              <p class="eyebrow eyebrow-taupe">Navigation</p>
+              <ul class="footer-links">
+                <li><a href="#film">Cinematic Film</a></li>
+                <li><a href="#collection">Material Collection</a></li>
+                <li><a href="#philosophy">Philosophy</a></li>
+                <li><a href="#enquiry">Private Enquiry</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="footer-legal">
+            <p class="footer-mark">SONA TILES — NATURAL STONE ATELIER</p>
+            <p class="footer-copy">© 2026 Sona Tiles Atelier. All architectural specifications subject to quarry block
+              availability.</p>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native Modal <dialog> for Private Enquiry & Sample Dossier -->
+  <dialog id="enquiry-dialog" class="enquiry-dialog" closedby="any" aria-labelledby="enquiry-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">Private Atelier Desk</p>
+          <h1 id="enquiry-dialog-title" class="dialog-title serif">Project &amp; Sample <em>Enquiry</em></h1>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="icon-close-btn" aria-label="Close enquiry dialog">Close</button>
+        </form>
+      </div>
+
+      <form id="enquiry-form" class="enquiry-form" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="inq-name">Full name <span aria-hidden="true">*</span></label>
+            <input id="inq-name" name="name" type="text" autocomplete="name" required minlength="2"
+              data-error="inq-name-error" autofocus>
+            <div id="inq-name-error" class="error-msg">Please enter your full name.</div>
+          </div>
+
+          <div class="field">
+            <label for="inq-email">Email address <span aria-hidden="true">*</span></label>
+            <span id="inq-email-hint" class="field-hint">Format: name@studio.com</span>
+            <input id="inq-email" name="email" type="email" autocomplete="email" autocorrect="off" autocapitalize="none"
+              spellcheck="false" required aria-describedby="inq-email-hint" data-error="inq-email-error">
+            <div id="inq-email-error" class="error-msg">Enter an email address in the format name@studio.com.</div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="inq-practice">Architecture practice or studio</label>
+            <input id="inq-practice" name="organization" type="text" autocomplete="organization">
+          </div>
+
+          <div class="field">
+            <label for="inq-stone">Material of interest</label>
+            <select id="inq-stone" name="stone">
+              <option value="Full Atelier Sample Box">Full Atelier Sample Box</option>
+              <option value="Travertino Romano Vena">Travertino Romano Vena</option>
+              <option value="Monolith &amp; Plinth">Monolith &amp; Plinth</option>
+              <option value="Pietra Sabbia Cross-Cut">Pietra Sabbia Cross-Cut</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="inq-notes">Project scope &amp; timeline <span aria-hidden="true">*</span></label>
+          <textarea id="inq-notes" name="notes" rows="3" required minlength="10"
+            data-error="inq-notes-error"></textarea>
+          <div id="inq-notes-error" class="error-msg">Please describe your project scope (at least 10 characters).</div>
+        </div>
+
+        <div class="dialog-actions">
+          <button type="submit" class="cta-btn cta-btn-dark">
+            <span>Transmit Enquiry</span>
+            <span class="cta-arrow" aria-hidden="true">→</span>
+          </button>
+          <p id="enquiry-success" class="enquiry-success" role="status" hidden>
+            Thank you. Our Milan architectural desk has received your dossier request and will respond within 24 hours.
+          </p>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
