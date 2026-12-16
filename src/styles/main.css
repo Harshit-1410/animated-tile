@@ -26,7 +26,7 @@
 }
 
 html {
-  background-color: var(--ivory);
+  background-color: var(--charcoal);
   color: var(--charcoal);
   scroll-behavior: auto;
   overflow-x: clip;
@@ -38,7 +38,7 @@ body {
   font-size: 16px;
   line-height: 1.6;
   color: var(--charcoal);
-  background-color: var(--ivory);
+  background-color: var(--charcoal);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
@@ -408,7 +408,7 @@ a {
   position: relative;
   width: 100%;
   height: 100vh;
-  height: 100svh;
+  height: 100lvh;
   min-height: 0;
   overflow: hidden;
   background-color: var(--charcoal);
@@ -452,7 +452,11 @@ a {
 
 .film-greeting {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100vh;
+  height: 100svh;
   z-index: 5;
   display: grid;
   place-items: center;
